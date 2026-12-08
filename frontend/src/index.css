@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #F7FBFA;
+    --primary: #2A9D8F;
+    --primary-hover: #218378;
+    --secondary: #8ECAE6;
+    --accent: #F4C95D;
+    --text-main: #264653;
+    --text-muted: #547482;
+    --card-bg: #FFFFFF;
+    --urgent: #E76F51;
+    --font-scale: 1;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Senior Mode Overrides */
+  body.senior-mode {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+
+  body.senior-mode button, 
+  body.senior-mode a,
+  body.senior-mode input,
+  body.senior-mode select {
+    min-height: 52px;
+    font-weight: 600;
+  }
+
+  body.senior-mode .card-senior {
+    border: 2px solid #2A9D8F;
+    box-shadow: 0 8px 24px rgba(42, 157, 143, 0.15);
+  }
+
+  body.senior-mode .text-senior-lg {
+    font-size: 1.35rem;
+  }
+}
+
+/* Custom Utilities */
+.bg-theme-main { background-color: var(--bg-main); }
+.bg-theme-primary { background-color: var(--primary); }
+.bg-theme-primary-hover { background-color: var(--primary-hover); }
+.bg-theme-secondary { background-color: var(--secondary); }
+.bg-theme-accent { background-color: var(--accent); }
+.bg-theme-urgent { background-color: var(--urgent); }
+
+.text-theme-main { color: var(--text-main); }
+.text-theme-muted { color: var(--text-muted); }
+.text-theme-primary { color: var(--primary); }
+.text-theme-urgent { color: var(--urgent); }
+
+.border-theme-primary { border-color: var(--primary); }
+
+.shadow-soft {
+  box-shadow: 0 4px 20px -2px rgba(38, 70, 83, 0.08);
+}
+.shadow-hover {
+  transition: all 0.25s ease-in-out;
+}
+.shadow-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -4px rgba(38, 70, 83, 0.12);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7FBFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #8ECAE6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A9D8F;
+}
